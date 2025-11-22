@@ -1,0 +1,139 @@
+import java.util.LinkedList;
+import java.util.Scanner;
+
+// Model class for Book
+class Book {
+    int id;
+    String title;
+    String author;
+    boolean isIssued;
+
+    Book(int id, String title, String author) {
+        this.id = id;
+        this.title = title;
+        this.author = author;
+        this.isIssued = false;
+    }
+
+    @Override
+    public String toString() {
+        return "Book ID: " + id +
+               ", Title: " + title +
+               ", Author: " + author +
+               ", Status: " + (isIssued ? "Issued" : "Available");
+    }
+}
+
+// Library class using LinkedList
+class Library {
+    LinkedList<Book> books = new LinkedList<>();
+
+    // Add new book
+    public void addBook(Book book) {
+        books.add(book);
+        System.out.println("Book added successfully!");
+    }
+
+    // Display all books
+    public void displayBooks() {
+        if (books.isEmpty()) {
+            System.out.println("No books in library.");
+            return;
+        }
+        System.out.println("\n----- Library Books -----");
+        for (Book b : books) {
+            System.out.println(b);
+        }
+        System.out.println("-------------------------\n");
+    }
+
+    // Issue book
+    public void issueBook(int id) {
+        for (Book b : books) {
+            if (b.id == id) {
+                if (!b.isIssued) {
+                    b.isIssued = true;
+                    System.out.println("Book issued successfully!");
+                } else {
+                    System.out.println("Book is already issued.");
+                }
+                return;
+            }
+        }
+        System.out.println("Book not found!");
+    }
+
+    // Return book
+    public void returnBook(int id) {
+        for (Book b : books) {
+            if (b.id == id) {
+                if (b.isIssued) {
+                    b.isIssued = false;
+                    System.out.println("Book returned successfully!");
+                } else {
+                    System.out.println("This book was not issued.");
+                }
+                return;
+            }
+        }
+        System.out.println("Book not found!");
+    }
+}
+
+// Main class
+public class LibrarySystem {
+    public static void main(String[] args) {
+
+        Library library = new Library();
+        Scanner sc = new Scanner(System.in);
+
+        while (true) {
+            System.out.println("\n====== Library Book Issuing System ======");
+            System.out.println("1. Add Book");
+            System.out.println("2. Display Books");
+            System.out.println("3. Issue Book");
+            System.out.println("4. Return Book");
+            System.out.println("5. Exit");
+            System.out.print("Enter your choice: ");
+            int choice = sc.nextInt();
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter Book ID: ");
+                    int id = sc.nextInt();
+                    sc.nextLine();
+                    System.out.print("Enter Book Title: ");
+                    String title = sc.nextLine();
+                    System.out.print("Enter Author Name: ");
+                    String author = sc.nextLine();
+
+                    library.addBook(new Book(id, title, author));
+                    break;
+
+                case 2:
+                    library.displayBooks();
+                    break;
+
+                case 3:
+                    System.out.print("Enter Book ID to Issue: ");
+                    int issueId = sc.nextInt();
+                    library.issueBook(issueId);
+                    break;
+
+                case 4:
+                    System.out.print("Enter Book ID to Return: ");
+                    int returnId = sc.nextInt();
+                    library.returnBook(returnId);
+                    break;
+
+                case 5:
+                    System.out.println("Exiting... Thank you!");
+                    sc.close();
+                    System.exit(0);
+
+                default:
+                    System.out.println("Invalid choice! Try again.");
+            }
+        }
+    }
+}
